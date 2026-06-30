@@ -1,34 +1,760 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kowai</title>
-    <style>
-        body { font-family: 'Arial', sans-serif; line-height: 1.6; margin: 0; padding: 0; background-color: #f4f4f4; }
-        header { background: #333; color: #fff; padding: 1rem; text-align: center; }
-        nav { background: #444; text-align: center; padding: 0.5rem; }
-        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
-        .container { max-width: 800px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        footer { text-align: center; padding: 20px; background: #333; color: white; position: fixed; width: 100%; bottom: 0; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOWAI CLUB - Fluent Design</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Noto Sans KR', sans-serif;
+      background-color: #0b0b0b;
+      overflow-x: hidden;
+    }
+    .font-syne {
+      font-family: 'Syne', sans-serif;
+    }
+    
+    /* Windows 11 스타일 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 14px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border: 4px solid transparent;
+      background-clip: padding-box;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.4);
+      border: 4px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* 무거운 배경 애니메이션 요소 (Bloom 효과) */
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-50px, 50px) scale(1.1); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(50px, -50px) scale(1.2); }
+    }
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(100px, 100px) scale(0.9); }
+    }
+    .bg-blob-1 { animation: float1 15s ease-in-out infinite; }
+    .bg-blob-2 { animation: float2 18s ease-in-out infinite; }
+    .bg-blob-3 { animation: float3 20s ease-in-out infinite; }
+
+    /* Fluent Design Glassmorphism Base (마이카/아크릴) */
+    .fluent-glass {
+      background: rgba(20, 20, 25, 0.4);
+      backdrop-filter: blur(60px) saturate(150%);
+      -webkit-backdrop-filter: blur(60px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    }
+    .fluent-glass-light {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Windows 11 액센트 버튼 (내부 빛반사) */
+    .fluent-btn-primary {
+      background: linear-gradient(180deg, rgba(30,136,229,0.8) 0%, rgba(21,101,192,0.9) 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.3), 0 4px 12px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .fluent-btn-primary:hover {
+      background: linear-gradient(180deg, rgba(66,165,245,0.85) 0%, rgba(25,118,210,0.95) 100%);
+    }
+
+    /* Windows 11 인풋 필드 */
+    .fluent-input {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.2s;
+    }
+    .fluent-input:focus {
+      background: rgba(0, 0, 0, 0.6);
+      border-bottom: 2px solid #60A5FA; /* 액센트 컬러 */
+      outline: none;
+    }
+  </style>
 </head>
-<body>
-    <header>
-        <h1>웰컴 홈페이지만들기!</h1>
-    </header>
-    <nav>
-        <a href="#">홈</a>
-        <a href="#">소개</a>
-        <a href="#">서비스</a>
-        <a href="#">문의</a>
-    </nav>
-    <div class="container">
-        <h2>안녕하세요, 방문해 주셔서 감사합니다.</h2>
-        <p>이곳은 나만의 멋진 아이디어를 펼칠 수 있는 공간입니다. 오른쪽 위 빌더 링크를 이용하면 코딩 없이도 더 화려한 사이트를 만들 수 있어요!</p>
+<body class="text-zinc-100 min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white relative z-0">
+
+  <!-- Windows 11 Bloom 배경처럼 화려하고 무거운 블러 효과를 화면 뒤에 겹겹이 깝니다 -->
+  <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+    <div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-blue-900/40 mix-blend-screen filter blur-[120px] bg-blob-1"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-purple-900/40 mix-blend-screen filter blur-[140px] bg-blob-2"></div>
+    <div class="absolute top-[30%] left-[40%] w-[40vw] h-[40vw] rounded-full bg-indigo-800/30 mix-blend-screen filter blur-[100px] bg-blob-3"></div>
+    <!-- 어두운 오버레이로 텍스트 가독성 확보 -->
+    <div class="absolute inset-0 bg-black/40"></div>
+  </div>
+
+  <header class="fluent-glass sticky top-0 z-50 transition-all duration-300 border-b-0 border-white/10 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 h-18 flex items-center justify-between py-3">
+      <!-- 로고 -->
+      <a href="#" onclick="showPage('home')" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-600 shadow-lg flex items-center justify-center">
+          <i data-lucide="ghost" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold font-syne tracking-wider text-white group-hover:text-blue-200 transition-colors">
+          KOWAI<span class="text-blue-400">.</span>
+        </span>
+      </a>
+
+      <!-- 네비게이션 메뉴 (우측) -->
+      <nav class="flex items-center gap-3">
+        <button onclick="showPage('archive')" class="text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-all py-2 px-4 rounded-xl">아카이브</button>
+        <button onclick="showPage('board')" class="text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-all py-2 px-4 rounded-xl">익명 게시판</button>
+        
+        <div class="h-6 w-[1px] bg-white/20 mx-1"></div> <!-- 구분선 -->
+
+        <!-- 로그인 안 했을 때 보이는 버튼들 -->
+        <div id="nav-guest" class="flex items-center gap-3 pl-1">
+          <button onclick="showPage('login')" class="text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-all px-4 py-2 rounded-xl">로그인</button>
+          <button onclick="showPage('register')" class="text-sm font-medium fluent-btn-primary text-white px-5 py-2 rounded-xl transition-all">가입하기</button>
+        </div>
+
+        <!-- 로그인했을 때 보이는 버튼들 -->
+        <div id="nav-user" class="hidden flex items-center gap-3 pl-1">
+          <span class="text-sm text-zinc-200 flex items-center gap-2 fluent-glass-light px-4 py-2 rounded-xl">
+            <i data-lucide="user" class="w-4 h-4 text-blue-400"></i>
+            <span id="user-display-name" class="font-medium">사용자</span>
+          </span>
+          <button onclick="handleLogout()" class="text-sm text-zinc-400 hover:text-red-400 hover:bg-white/10 transition-all py-2 px-3 rounded-xl">로그아웃</button>
+        </div>
+      </nav>
     </div>
-    <footer>
-        <p>© 2026 Kowai. All rights reserved.</p>
-    </footer>
+  </header>
+
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-10 relative z-10">
+
+    <!-- 1. 홈 페이지 -->
+    <section id="page-home" class="page-section space-y-12">
+      <!-- 히어로 섹션 (거대한 아크릴 카드) -->
+      <div class="fluent-glass rounded-[40px] px-8 py-20 md:py-28 md:px-16 text-center flex flex-col items-center justify-center relative overflow-hidden">
+        <!-- 내부 반사광 -->
+        <div class="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
+        
+        <div class="inline-flex items-center gap-2 fluent-glass-light px-4 py-1.5 rounded-full text-xs text-blue-200 mb-8 uppercase tracking-widest font-semibold shadow-inner">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)] animate-pulse"></span>
+          Windows 11 Fluent Edition
+        </div>
+
+        <h1 class="text-5xl md:text-7xl font-extrabold font-syne tracking-tight leading-tight mb-6 text-white drop-shadow-2xl">
+          기묘함이 자아내는<br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-br from-blue-300 via-indigo-300 to-purple-300">투명한 미학적 경험</span>
+        </h1>
+
+        <p class="text-zinc-300 text-base md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed font-light drop-shadow-md">
+          Kowai(こわい)는 무섭고 기괴함을 뜻하지만, 때로는 가장 흥미롭고 매혹적인 감정입니다. Fluent Design의 깊이감 속에서 기묘한 세상의 조각들을 탐험하세요.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-5 justify-center">
+          <button onclick="showPage('archive')" class="fluent-btn-primary text-white font-semibold px-8 py-4 rounded-2xl transition-all flex items-center justify-center gap-2 text-lg hover:-translate-y-0.5">
+            아카이브 둘러보기 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+          <button onclick="showPage('board')" class="fluent-glass-light hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl transition-all border border-white/20 shadow-lg text-lg hover:-translate-y-0.5">
+            익명 제보방 가기
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="flex items-end justify-between border-b border-white/10 pb-4 px-2">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-white drop-shadow-md">추천 미스터리 노트</h2>
+            <p class="text-zinc-400 text-sm mt-1">마이카 재질 너머로 보이는 매혹적인 사실들</p>
+          </div>
+          <button onclick="showPage('archive')" class="text-sm text-blue-300 hover:text-blue-200 font-semibold flex items-center gap-1 transition-colors fluent-glass-light px-3 py-1.5 rounded-lg">
+            전체 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- 카드 1 -->
+          <div class="fluent-glass rounded-[32px] overflow-hidden hover:bg-white/10 transition-all flex flex-col justify-between group cursor-pointer shadow-xl hover:-translate-y-1 hover:shadow-2xl hover:border-white/30">
+            <div class="p-8">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4 border border-purple-500/30">
+                <i data-lucide="train" class="w-5 h-5 text-purple-300"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-blue-200 transition-colors">존재하지 않는 8호선 승강장</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">
+                매일 밤 마지막 차가 지나간 직후, 서울 지하철 스크린도어 너머에 반투명하게 겹쳐 보이는 정체불명의 정차 흔적에 대한 보고서.
+              </p>
+            </div>
+            <div class="p-6 pt-4 border-t border-white/5 mt-auto flex items-center justify-between">
+              <span class="text-xs font-semibold text-purple-300 bg-purple-500/10 px-3 py-1 rounded-full">ISSUE #012</span>
+              <button onclick="openArticle('존재하지 않는 8호선 승강장', '매일 밤 마지막 열차가 끊긴 후 지하철 깊은 터널에서 발생하는 현상에 대한 연구입니다. 수많은 철도 노동자들이 증언한 이 미스터리는 공식 기록에는 존재하지 않는 기이한 신호음을 기반으로 합니다.')" class="text-blue-300 group-hover:text-white font-medium text-sm flex items-center gap-1 bg-white/5 hover:bg-white/20 px-3 py-1.5 rounded-xl transition-all">읽람 <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <!-- 카드 2 -->
+          <div class="fluent-glass rounded-[32px] overflow-hidden hover:bg-white/10 transition-all flex flex-col justify-between group cursor-pointer shadow-xl hover:-translate-y-1 hover:shadow-2xl hover:border-white/30">
+            <div class="p-8">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4 border border-blue-500/30">
+                <i data-lucide="waves" class="w-5 h-5 text-blue-300"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-blue-200 transition-colors">심해의 정체불명 백색 소음</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">
+                해저 감지 센서에 잡힌 깊고 무거운 주파수. 유리창을 때리는 듯한 정교한 알고리즘 패턴의 블러 현상 분석.
+              </p>
+            </div>
+            <div class="p-6 pt-4 border-t border-white/5 mt-auto flex items-center justify-between">
+              <span class="text-xs font-semibold text-blue-300 bg-blue-500/10 px-3 py-1 rounded-full">ISSUE #009</span>
+              <button onclick="openArticle('심해의 정체불명 백색 소음', '해저 수천 미터 아래 청음 센서에 잡힌 불가사의한 파동에 대한 이야기입니다. 이 소리는 자연적인 빙하 파괴음과는 달리 일련의 알고리즘 패턴을 포함하고 있었습니다.')" class="text-blue-300 group-hover:text-white font-medium text-sm flex items-center gap-1 bg-white/5 hover:bg-white/20 px-3 py-1.5 rounded-xl transition-all">열람 <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <!-- 카드 3 -->
+          <div class="fluent-glass rounded-[32px] overflow-hidden hover:bg-white/10 transition-all flex flex-col justify-between group cursor-pointer shadow-xl hover:-translate-y-1 hover:shadow-2xl hover:border-white/30">
+            <div class="p-8">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-4 border border-indigo-500/30">
+                <i data-lucide="moon" class="w-5 h-5 text-indigo-300"></i>
+              </div>
+              <h3 class="text-2xl font-bold mb-3 text-white group-hover:text-blue-200 transition-colors">반복되는 꿈속의 레이아웃</h3>
+              <p class="text-zinc-400 text-sm leading-relaxed">
+                수백 명의 윈도우 사용자가 절전모드 상태에서 꾼 꿈속에서 정확히 일치하는 구조의 저택을 방문하는 기묘한 동조 현상.
+              </p>
+            </div>
+            <div class="p-6 pt-4 border-t border-white/5 mt-auto flex items-center justify-between">
+              <span class="text-xs font-semibold text-indigo-300 bg-indigo-500/10 px-3 py-1 rounded-full">ISSUE #004</span>
+              <button onclick="openArticle('반복되는 꿈속의 레이아웃', '글로벌 심리학 포럼에서 최초 제기된 꿈의 동질성에 대한 연구입니다. 서로 다른 인종, 언어, 배경을 가진 수백 명의 참가자들이 세부적인 계단의 각도, 벽지의 문양까지 동일한 저택을 일생에 한 번 이상 꿈꾼다는 설문 조사가 확인되었습니다.')" class="text-blue-300 group-hover:text-white font-medium text-sm flex items-center gap-1 bg-white/5 hover:bg-white/20 px-3 py-1.5 rounded-xl transition-all">열람 <i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-login" class="page-section hidden max-w-md mx-auto my-16">
+      <div class="fluent-glass rounded-[40px] p-10 shadow-2xl relative overflow-hidden border border-white/20">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+        
+        <div class="text-center mb-10">
+          <div class="w-16 h-16 bg-blue-500/20 border border-blue-400/30 rounded-2xl mx-auto flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(59,130,246,0.3)]">
+            <i data-lucide="key" class="w-8 h-8 text-blue-300"></i>
+          </div>
+          <h2 class="text-3xl font-extrabold tracking-tight text-white">Windows Hello</h2>
+          <p class="text-sm text-zinc-400 mt-2">자격 증명을 입력하여 인증하세요.</p>
+        </div>
+
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-6">
+          <div class="space-y-2">
+            <label for="login-email" class="text-sm font-semibold text-zinc-300 ml-1">이메일 계정</label>
+            <div class="relative">
+              <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400"></i>
+              <input type="email" id="login-email" required class="fluent-input w-full rounded-2xl py-4 pl-12 pr-4 text-white placeholder:text-zinc-500" placeholder="kowai@fluent.com">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="login-pw" class="text-sm font-semibold text-zinc-300 ml-1">비밀번호</label>
+            <div class="relative">
+              <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400"></i>
+              <input type="password" id="login-pw" required class="fluent-input w-full rounded-2xl py-4 pl-12 pr-4 text-white placeholder:text-zinc-500" placeholder="••••••••">
+            </div>
+          </div>
+
+          <button type="submit" class="fluent-btn-primary w-full text-white font-bold text-lg py-4 rounded-2xl mt-4 transition-all">
+            로그인
+          </button>
+        </form>
+
+        <div class="mt-8 text-center">
+          <a href="#" onclick="showPage('register')" class="inline-block text-sm text-blue-300 hover:text-blue-100 hover:bg-white/10 px-4 py-2 rounded-xl transition-all">
+            새 계정 만들기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-register" class="page-section hidden max-w-lg mx-auto my-12">
+      <div class="fluent-glass rounded-[40px] p-10 shadow-2xl relative overflow-hidden border border-white/20">
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-extrabold tracking-tight text-white">시스템 계정 생성</h2>
+          <p class="text-sm text-zinc-400 mt-2">새로운 사용자 프로필을 설정합니다.</p>
+        </div>
+
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="space-y-5">
+          <div class="space-y-2">
+            <label class="text-sm font-semibold text-zinc-300 ml-1">사용자 이름</label>
+            <div class="relative">
+              <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400"></i>
+              <input type="text" id="reg-name" required class="fluent-input w-full rounded-2xl py-3.5 pl-12 pr-4 text-white" placeholder="기묘한탐색가">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-sm font-semibold text-zinc-300 ml-1">이메일 주소</label>
+            <div class="relative">
+              <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400"></i>
+              <input type="email" id="reg-email" required class="fluent-input w-full rounded-2xl py-3.5 pl-12 pr-4 text-white" placeholder="example@fluent.com">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="text-sm font-semibold text-zinc-300 ml-1">비밀번호</label>
+              <div class="relative">
+                <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400"></i>
+                <input type="password" id="reg-pw" required class="fluent-input w-full rounded-2xl py-3.5 pl-12 pr-4 text-white" placeholder="8자 이상">
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-sm font-semibold text-zinc-300 ml-1">비밀번호 확인</label>
+              <div class="relative">
+                <i data-lucide="check-circle" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-400"></i>
+                <input type="password" id="reg-pw-confirm" required class="fluent-input w-full rounded-2xl py-3.5 pl-12 pr-4 text-white" placeholder="다시 한번 입력">
+              </div>
+            </div>
+          </div>
+
+          <!-- 약관 동의 -->
+          <div class="pt-4 mt-2">
+            <div class="fluent-glass-light rounded-2xl p-4 text-xs text-zinc-300 h-28 overflow-y-auto space-y-3 mb-4 shadow-inner border-white/5">
+              <p class="font-bold text-white">시스템 이용 동의</p>
+              <p>본 약관은 'Kowai Club Fluent Edition'이 제공하는 가상의 미스터리 아카이브 서비스 이용을 규정합니다.</p>
+              <p>본 사이트는 포트폴리오 목적으로 설계되어, 메모리에만 가상 계정을 저장합니다.</p>
+            </div>
+
+            <div class="space-y-3 pl-1">
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input type="checkbox" id="agree-terms" required class="w-5 h-5 accent-blue-500 rounded bg-black/50 border-white/20">
+                <span class="text-sm text-zinc-300 group-hover:text-white transition-colors">
+                  [필수] 이용약관에 동의합니다.
+                </span>
+              </label>
+
+              <label class="flex items-center gap-3 cursor-pointer group">
+                <input type="checkbox" id="agree-privacy" required class="w-5 h-5 accent-blue-500 rounded bg-black/50 border-white/20">
+                <span class="text-sm text-zinc-300 group-hover:text-white transition-colors">
+                  [필수] 개인정보 수집 및 가상 이용 목적에 동의합니다.
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="fluent-btn-primary w-full text-white font-bold text-lg py-4 rounded-2xl mt-6 transition-all">
+            설정 완료 및 시작
+          </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+          <button onclick="showPage('login')" class="text-sm text-zinc-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-xl transition-all">
+            취소하고 로그인으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-archive" class="page-section hidden space-y-10">
+      <div class="fluent-glass rounded-[32px] p-8 border-l-4 border-l-blue-500 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div>
+          <h2 class="text-4xl font-extrabold tracking-tight text-white">파일 탐색기: 아카이브</h2>
+          <p class="text-zinc-300 text-base mt-2">현실 이면의 경계선에 존재하는 기묘한 비밀 문서 보관소 (로컬 디스크 C:)</p>
+        </div>
+        <div class="flex gap-2 bg-black/40 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md self-start md:self-auto">
+          <button onclick="filterArchive('all')" class="archive-tab bg-white/20 text-white shadow-sm text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">모든 파일</button>
+          <button onclick="filterArchive('anomaly')" class="archive-tab hover:bg-white/10 text-zinc-300 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">기이 현상</button>
+          <button onclick="filterArchive('urban')" class="archive-tab hover:bg-white/10 text-zinc-300 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all">도시전설</button>
+        </div>
+      </div>
+
+      <!-- 아카이브 카드 그리드 -->
+      <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+        <!-- 카드 엘리먼트들 -->
+        <div class="archive-card fluent-glass rounded-[32px] p-8 hover:-translate-y-1 hover:shadow-2xl transition-all flex flex-col justify-between cursor-pointer border border-white/10 hover:border-white/30" data-category="anomaly">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <i data-lucide="file-text" class="w-8 h-8 text-blue-400 drop-shadow-[0_0_10px_rgba(96,165,250,0.8)]"></i>
+              <div>
+                <h3 class="text-2xl font-bold text-white leading-none">존재하지 않는 8호선 승강장.doc</h3>
+                <span class="text-xs text-zinc-400 mt-1 block">크기: 24KB | 종류: ANM-089</span>
+              </div>
+            </div>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6 bg-black/20 p-4 rounded-2xl border border-white/5">매일 밤 마지막 열차가 끊긴 후 지하철 깊은 터널에서 발생하는 현상에 대한 연구입니다. 수많은 철도 노동자들이 증언한 이 미스터리는 공식 기록에는 존재하지 않습니다.</p>
+          </div>
+          <button onclick="openArticle('존재하지 않는 8호선 승강장.doc', '매일 밤 마지막 열차가 끊긴 후 지하철 깊은 터널에서 발생하는 현상에 대한 연구입니다. 수많은 철도 노동자들이 증언한 이 미스터리는 공식 기록에는 존재하지 않는 기이한 신호음을 기반으로 합니다. 과학적으로는 설명하기 힘든 공명 현상 혹은 구조물 간의 마찰음이라 불리지만, 철도 신호 제어실에 잡히는 임의의 \'유령 열차\' 로그는 어떻게 설명해야 할까요?')" class="fluent-glass-light hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all text-center border border-white/10">파일 열기</button>
+        </div>
+
+        <div class="archive-card fluent-glass rounded-[32px] p-8 hover:-translate-y-1 hover:shadow-2xl transition-all flex flex-col justify-between cursor-pointer border border-white/10 hover:border-white/30" data-category="science">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <i data-lucide="file-audio" class="w-8 h-8 text-indigo-400 drop-shadow-[0_0_10px_rgba(129,140,248,0.8)]"></i>
+              <div>
+                <h3 class="text-2xl font-bold text-white leading-none">심해 백색 소음 분석.wav</h3>
+                <span class="text-xs text-zinc-400 mt-1 block">크기: 104MB | 종류: SCI-302</span>
+              </div>
+            </div>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6 bg-black/20 p-4 rounded-2xl border border-white/5">해저 수천 미터 아래 청음 센서에 잡힌 불가사의한 파동에 대한 이야기입니다. 이 소리는 자연적인 빙하 파괴음과는 달리 일련의 알고리즘 패턴을 포함하고 있었습니다.</p>
+          </div>
+          <button onclick="openArticle('심해 백색 소음 분석.wav', '해저 수천 미터 아래 청음 센서에 잡힌 불가사의한 파동에 대한 이야기입니다. 이 소리는 자연적인 빙하 파괴음과는 달리 일련의 알고리즘 패턴을 포함하고 있었습니다. 마치 기계적인 암호나 일종의 정보 전달 체계와 매우 유사합니다. 심해 연구소의 기밀 문서 해제로 세상에 알려진 심해 음향 미스터리입니다.')" class="fluent-glass-light hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all text-center border border-white/10">파일 열기</button>
+        </div>
+
+        <div class="archive-card fluent-glass rounded-[32px] p-8 hover:-translate-y-1 hover:shadow-2xl transition-all flex flex-col justify-between cursor-pointer border border-white/10 hover:border-white/30" data-category="urban">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <i data-lucide="image" class="w-8 h-8 text-purple-400 drop-shadow-[0_0_10px_rgba(192,132,252,0.8)]"></i>
+              <div>
+                <h3 class="text-2xl font-bold text-white leading-none">반복되는 꿈속의 레이아웃.png</h3>
+                <span class="text-xs text-zinc-400 mt-1 block">크기: 3.2MB | 종류: URB-114</span>
+              </div>
+            </div>
+            <p class="text-zinc-300 text-base leading-relaxed mb-6 bg-black/20 p-4 rounded-2xl border border-white/5">글로벌 심리학 포럼에서 최초 제기된 꿈의 동질성에 대한 연구입니다. 서로 다른 인종, 언어, 배경을 가진 수백 명의 참가자들이 세부적인 공간을 공유합니다.</p>
+          </div>
+          <button onclick="openArticle('반복되는 꿈속의 레이아웃.png', '글로벌 심리학 포럼에서 최초 제기된 꿈의 동질성에 대한 연구입니다. 서로 다른 인종, 언어, 배경을 가진 수백 명의 참가자들이 세부적인 계단의 각도, 벽지의 문양까지 동일한 저택을 일생에 한 번 이상 꿈꾼다는 설문 조사가 확인되었습니다. 칼 융의 집단 무의식설이 정말 물리적인 공간으로 실재하는 것일까요?')" class="fluent-glass-light hover:bg-white/20 text-white font-semibold py-3 rounded-xl transition-all text-center border border-white/10">파일 열기</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-board" class="page-section hidden space-y-8">
+      <div class="fluent-glass rounded-[32px] p-8 border-t border-white/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl flex items-center justify-center border border-white/10 shadow-inner">
+             <i data-lucide="message-square-warning" class="w-7 h-7 text-gray-300"></i>
+          </div>
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight text-white">네트워크 공유 방 (익명)</h2>
+            <p class="text-zinc-400 text-sm mt-1">로컬 네트워크에 연결된 익명의 클라이언트들이 보내는 기묘한 패킷들.</p>
+          </div>
+        </div>
+        
+        <button onclick="openWriteModal()" class="fluent-btn-primary text-white font-semibold px-6 py-3.5 rounded-2xl transition-all flex items-center gap-2 shadow-xl hover:-translate-y-0.5">
+          <i data-lucide="plus" class="w-5 h-5"></i> 새 메시지 작성
+        </button>
+      </div>
+
+      <div id="board-posts" class="space-y-6">
+        <!-- 자바스크립트로 출력 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Alert 대용 Toast 모달 -->
+  <div id="toast-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[20px] hidden transition-all duration-300">
+    <div class="fluent-glass rounded-[32px] max-w-sm w-full p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/20 relative overflow-hidden transform scale-95 transition-transform duration-300" id="toast-content">
+      <div class="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none"></div>
+      <div id="toast-icon-wrapper" class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-white/20 shadow-inner">
+        <!-- 아이콘 주입 -->
+      </div>
+      <h4 id="toast-title" class="text-xl font-bold mb-2 text-white drop-shadow-md">시스템 알림</h4>
+      <p id="toast-msg" class="text-zinc-300 leading-relaxed mb-8">내용</p>
+      <button onclick="closeToast()" class="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold py-3 rounded-xl transition-all backdrop-blur-md">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <!-- 아카이브 전문 모달 (메모장 느낌 + 아크릴) -->
+  <div id="article-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[30px] hidden transition-all duration-300">
+    <div class="fluent-glass bg-black/50 rounded-[40px] max-w-2xl w-full p-10 shadow-[0_30px_60px_rgba(0,0,0,0.6)] border border-white/20 relative">
+      <div class="absolute top-0 left-0 right-0 h-14 bg-white/5 border-b border-white/10 rounded-t-[40px] flex items-center px-6 justify-between">
+        <div class="flex items-center gap-2">
+           <i data-lucide="file-text" class="w-4 h-4 text-blue-300"></i>
+           <span class="text-xs font-semibold text-zinc-300">문서 뷰어</span>
+        </div>
+        <button onclick="closeArticleModal()" class="w-8 h-8 rounded-full hover:bg-red-500/80 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      
+      <div class="mt-8 space-y-6">
+        <h3 id="article-modal-title" class="text-3xl font-bold text-white drop-shadow-lg">제목</h3>
+        <div class="bg-black/30 p-6 rounded-3xl border border-white/5 shadow-inner">
+          <p id="article-modal-content" class="text-base text-zinc-300 leading-loose whitespace-pre-line font-serif">
+            본문 내용입니다.
+          </p>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button onclick="closeArticleModal()" class="fluent-btn-primary text-white font-semibold px-8 py-3 rounded-xl transition-all shadow-lg">
+            닫기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 글쓰기 모달 -->
+  <div id="write-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-[30px] hidden transition-all duration-300">
+    <div class="fluent-glass rounded-[40px] max-w-xl w-full p-10 shadow-[0_30px_60px_rgba(0,0,0,0.6)] border border-white/20 relative">
+      <button onclick="closeWriteModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/5 hover:bg-white/20 border border-white/10 flex items-center justify-center text-zinc-300 hover:text-white transition-all">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <div class="flex items-center gap-4 mb-8">
+        <div class="w-12 h-12 bg-blue-500/20 border border-blue-400/30 rounded-2xl flex items-center justify-center">
+          <i data-lucide="edit-3" class="w-6 h-6 text-blue-300"></i>
+        </div>
+        <div>
+          <h3 class="text-2xl font-bold text-white">네트워크 메시지 작성</h3>
+          <p class="text-sm text-zinc-400 mt-1">안전하게 암호화되어 전송됩니다.</p>
+        </div>
+      </div>
+
+      <form id="write-form" onsubmit="handleWriteSubmit(event)" class="space-y-6">
+        <div class="space-y-2">
+          <label class="text-sm font-semibold text-zinc-300 ml-1">메시지 제목</label>
+          <input type="text" id="post-title" required class="fluent-input w-full rounded-2xl py-4 px-5 text-white" placeholder="신비로운 현상의 요약">
+        </div>
+        
+        <div class="space-y-2">
+          <label class="text-sm font-semibold text-zinc-300 ml-1">상세 기록</label>
+          <textarea id="post-content" required rows="6" class="fluent-input w-full rounded-2xl py-4 px-5 text-white resize-none" placeholder="여기에 세부 내용을 서술하십시오..."></textarea>
+        </div>
+
+        <div class="flex gap-4 pt-4">
+          <button type="button" onclick="closeWriteModal()" class="w-1/3 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold py-4 rounded-2xl transition-all backdrop-blur-md">
+            취소
+          </button>
+          <button type="submit" class="w-2/3 fluent-btn-primary text-white font-bold py-4 rounded-2xl transition-all shadow-xl">
+            네트워크로 전송
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 가상 데이터베이스
+    let users = [{ email: 'user@fluent.com', password: 'password123', name: '윈도우유저' }];
+    let currentUser = null; 
+
+    let posts = [
+      {
+        id: 1,
+        title: '신호등 없는 횡단보도의 노란 우산',
+        content: '저희 동네에 비 오는 날 밤에만 나타나는 독특한 패턴의 신호등 없는 삼거리가 있습니다. 가로등마저 흐릿해 주변이 잘 안 보일 때 지나치다 보면, 항상 똑같은 기하학 무늬의 노란 우산을 쓴 채 건너는 사람이 찍힙니다.',
+        author: 'Local_Host_99',
+        date: '2026-06-25 21:30'
+      },
+      {
+        id: 2,
+        title: '스마트폰 카메라에 뜬 에러 코드 #404',
+        content: '얼마 전 낡은 폐교 근처 산책길에서 별안간 휴대폰 기본 카메라 앱이 다운되더니, 평소에 보지도 못한 영문 에러 메시지가 떴습니다. "No physical objects detected in the focus sector." 분명 제 눈앞에는 굳게 닫힌 철문과 계단이 뚜렷하게 보였는데도 말이죠.',
+        author: 'Sensor_Fault',
+        date: '2026-06-28 02:15'
+      }
+    ];
+
+    function showPage(pageId) {
+      // 로그인 권한 체크 로직 추가
+      if (pageId === 'board' && !currentUser) {
+        showToast('warning', '접근 권한 없음', '게시판을 열람하고 글을 작성하려면 로그인이 필요합니다.');
+        pageId = 'login'; // 로그인 페이지로 강제 이동
+      }
+
+      document.querySelectorAll('.page-section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById('page-' + pageId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAuthUI() {
+      const guestNav = document.getElementById('nav-guest');
+      const userNav = document.getElementById('nav-user');
+      const nameDisplay = document.getElementById('user-display-name');
+
+      if (currentUser) {
+        guestNav.classList.add('hidden');
+        userNav.classList.remove('hidden');
+        nameDisplay.textContent = currentUser.name;
+      } else {
+        guestNav.classList.remove('hidden');
+        userNav.classList.add('hidden');
+      }
+    }
+
+    function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pw = document.getElementById('reg-pw').value;
+      const pwConfirm = document.getElementById('reg-pw-confirm').value;
+      const agreeTerms = document.getElementById('agree-terms').checked;
+      const agreePrivacy = document.getElementById('agree-privacy').checked;
+
+      if (!agreeTerms || !agreePrivacy) {
+        showToast('warning', '권한 부족', '시스템 정책에 동의해야 합니다.'); return;
+      }
+      if (pw !== pwConfirm) {
+        showToast('error', '인증 오류', '비밀번호 해시값이 일치하지 않습니다.'); return;
+      }
+      if (pw.length < 8) {
+        showToast('error', '보안 경고', '강력한 암호(8자 이상)가 필요합니다.'); return;
+      }
+      if (users.find(u => u.email === email)) {
+        showToast('error', '충돌 발생', '이미 할당된 이메일 주소입니다.'); return;
+      }
+
+      users.push({ email, password: pw, name });
+      showToast('success', '계정 생성됨', `환영합니다, ${name}님. 프로필이 로컬에 저장되었습니다.`);
+      document.getElementById('register-form').reset();
+      showPage('login');
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pw = document.getElementById('login-pw').value;
+      const user = users.find(u => u.email === email && u.password === pw);
+
+      if (user) {
+        currentUser = user;
+        updateAuthUI();
+        showToast('success', '로그인 성공', `자격 증명이 확인되었습니다. 환영합니다, ${user.name}님.`);
+        document.getElementById('login-form').reset();
+        showPage('home');
+      } else {
+        showToast('error', '접근 거부', '잘못된 자격 증명입니다.');
+      }
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      updateAuthUI();
+      showToast('info', '세션 종료', '안전하게 로그아웃 되었습니다.');
+      showPage('home');
+    }
+
+    function filterArchive(category) {
+      const tabs = document.querySelectorAll('.archive-tab');
+      tabs.forEach(tab => {
+        if (tab.innerText.includes(category === 'all' ? '모든' : (category === 'anomaly' ? '기이' : '도시'))) {
+          tab.classList.replace('text-zinc-300', 'text-white');
+          tab.classList.replace('hover:bg-white/10', 'bg-white/20');
+        } else {
+          tab.classList.replace('text-white', 'text-zinc-300');
+          tab.classList.replace('bg-white/20', 'hover:bg-white/10');
+        }
+      });
+      const cards = document.querySelectorAll('.archive-card');
+      cards.forEach(card => {
+        card.style.display = (category === 'all' || card.getAttribute('data-category') === category) ? 'flex' : 'none';
+      });
+    }
+
+    function openArticle(title, content) {
+      document.getElementById('article-modal-title').innerText = title;
+      document.getElementById('article-modal-content').innerText = content;
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function closeArticleModal() { document.getElementById('article-modal').classList.add('hidden'); }
+
+    function openWriteModal() {
+      if (!currentUser) {
+        showToast('warning', '권한 없음', '네트워크에 글을 쓰려면 로그인이 필요합니다.');
+        showPage('login'); return;
+      }
+      document.getElementById('write-modal').classList.remove('hidden');
+    }
+
+    function closeWriteModal() { document.getElementById('write-modal').classList.add('hidden'); }
+
+    function handleWriteSubmit(event) {
+      event.preventDefault();
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      const now = new Date();
+      const formattedDate = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      posts.unshift({
+        id: posts.length + 1,
+        title: title,
+        content: content,
+        author: 'Client_' + currentUser.name,
+        date: formattedDate
+      });
+
+      renderPosts();
+      document.getElementById('write-form').reset();
+      closeWriteModal();
+      showToast('success', '전송 완료', '메시지가 네트워크 보드에 성공적으로 기록되었습니다.');
+    }
+
+    function renderPosts() {
+      const container = document.getElementById('board-posts');
+      container.innerHTML = '';
+      posts.forEach(post => {
+        const postElement = document.createElement('div');
+        // 게시물 카드 (아크릴 효과)
+        postElement.className = 'fluent-glass rounded-[32px] p-8 border border-white/10 hover:border-white/30 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 relative';
+        postElement.innerHTML = `
+          <div class="absolute top-0 left-8 w-16 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-b-md"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="flex items-center gap-2 bg-white/5 border border-white/10 py-1.5 px-3 rounded-xl text-zinc-300 text-sm font-medium backdrop-blur-md shadow-inner">
+              <i data-lucide="monitor" class="w-4 h-4 text-blue-300"></i> ${post.author}
+            </span>
+            <span class="text-xs text-zinc-500 font-mono bg-black/40 px-2 py-1 rounded-lg">${post.date}</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">${post.title}</h3>
+          <p class="text-zinc-300 text-base leading-relaxed bg-black/20 p-5 rounded-2xl border border-white/5">${post.content}</p>
+        `;
+        container.appendChild(postElement);
+      });
+      lucide.createIcons();
+    }
+
+    function showToast(type, title, message) {
+      const modal = document.getElementById('toast-modal');
+      const modalContent = document.getElementById('toast-content');
+      const iconWrapper = document.getElementById('toast-icon-wrapper');
+      
+      document.getElementById('toast-title').innerText = title;
+      document.getElementById('toast-msg').innerText = message;
+
+      if (type === 'success') {
+        iconWrapper.className = 'w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 bg-green-500/20 border border-green-500/40 text-green-300 shadow-[0_0_20px_rgba(34,197,94,0.3)]';
+        iconWrapper.innerHTML = `<i data-lucide="check-circle" class="w-8 h-8"></i>`;
+      } else if (type === 'error') {
+        iconWrapper.className = 'w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 bg-red-500/20 border border-red-500/40 text-red-300 shadow-[0_0_20px_rgba(239,68,68,0.3)]';
+        iconWrapper.innerHTML = `<i data-lucide="x-octagon" class="w-8 h-8"></i>`;
+      } else if (type === 'warning') {
+        iconWrapper.className = 'w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 bg-yellow-500/20 border border-yellow-500/40 text-yellow-300 shadow-[0_0_20px_rgba(234,179,8,0.3)]';
+        iconWrapper.innerHTML = `<i data-lucide="alert-triangle" class="w-8 h-8"></i>`;
+      } else {
+        iconWrapper.className = 'w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 bg-blue-500/20 border border-blue-500/40 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,0.3)]';
+        iconWrapper.innerHTML = `<i data-lucide="info" class="w-8 h-8"></i>`;
+      }
+
+      modal.classList.remove('hidden');
+      setTimeout(() => { modalContent.classList.remove('scale-95'); modalContent.classList.add('scale-100'); }, 10);
+      lucide.createIcons();
+    }
+
+    function closeToast() {
+      const modal = document.getElementById('toast-modal');
+      const modalContent = document.getElementById('toast-content');
+      modalContent.classList.remove('scale-100');
+      modalContent.classList.add('scale-95');
+      setTimeout(() => { modal.classList.add('hidden'); }, 300);
+    }
+
+    window.onload = function() {
+      lucide.createIcons();
+      renderPosts();
+      updateAuthUI();
+    };
+  </script>
 </body>
 </html>
